@@ -136,6 +136,17 @@ def check_resume(doc: Document) -> AtsReport:
         "No clichés found." if not found else "Clichés: " + ", ".join(found) + ".",
         "Replace with evidence: show it with a result instead of claiming it.")
 
+    symbolic_ratings = re.search(r"[\u25cf\u25cb\u2605\u2606\u25a0\u25a1]{3,}", text)
+    icon_only_lines = any(
+        line.strip() and re.fullmatch(r"[\s\u260e\u2709\U0001f4cd\ufe0f]+", line)
+        for line in text.splitlines()
+    )
+    plain_text = not (symbolic_ratings or icon_only_lines)
+    add("plain-text-symbols", plain_text, "low",
+        "No graphical skill ratings or icon-only lines." if plain_text else
+        "Graphical skill ratings or icon-only lines may not be readable by ATS.",
+        "Write the skill or contact detail in plain text.")
+
     if doc.kind == "docx":
         add("tables", doc.tables == 0, "high",
             "No tables." if not doc.tables else f"{doc.tables} table(s) found; many ATS read tables out of order.",

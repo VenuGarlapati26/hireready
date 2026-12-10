@@ -68,6 +68,23 @@ def test_ats_bad_resume():
     assert r.score < 50
 
 
+def test_ats_flags_skill_ratings_and_icon_only_lines():
+    for text in ["Python \u25cf\u25cf\u25cf\u25cb\u25cb", "SQL \u2605\u2605\u2605\u2606\u2606",
+                 "Go \u25a0\u25a0\u25a0\u25a1\u25a1", "\u260e", "  \u2709\ufe0f \U0001f4cd  "]:
+        checks = {c.id: c for c in check_resume(from_text(text)).checks}
+        check = checks["plain-text-symbols"]
+        assert not check.passed, text
+        assert check.severity == "low"
+        assert check.fix == "Write the skill or contact detail in plain text."
+
+
+def test_ats_allows_plain_text_and_labelled_contact_icons():
+    for text in ["Python, SQL, Go", "Phone: +1 555 123 4567", "\u260e +1 555 123 4567",
+                 "\u2709 alex@example.com", "\U0001f4cd Fictional City", "\u25cf\u25cf", "", "  "]:
+        checks = {c.id: c for c in check_resume(from_text(text)).checks}
+        assert checks["plain-text-symbols"].passed, text
+
+
 def _docx(tmp_path, body_xml: str, header: str = "", image: bool = False) -> Path:
     p = tmp_path / "Alex-Rivera-Resume.docx"
     buf = io.BytesIO()
