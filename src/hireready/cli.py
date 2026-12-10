@@ -104,6 +104,8 @@ def cmd_track(args) -> int:
                   f"interview rate {s['interview_rate']}%")
             for k, v in s["by_status"].items():
                 print(f"    {k:<10} {v}")
+        elif sub == "export":
+            print(tracker.markdown_export(status=args.status))
         else:  # list
             apps = tracker.load()
             if args.status:
@@ -173,6 +175,9 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--notes")
     a.add_argument("--score", type=int, help="Match score from `hireready match`.")
     ts.add_parser("list", help="List applications.").add_argument("--status", choices=tracker.STATUSES)
+    e = ts.add_parser("export", help="Export applications as a Markdown table.")
+    e.add_argument("--format", choices=["markdown"], default="markdown")
+    e.add_argument("--status", choices=tracker.STATUSES)
     u = ts.add_parser("update", help="Change status or add a note.")
     u.add_argument("id", type=int)
     u.add_argument("--status", choices=tracker.STATUSES)

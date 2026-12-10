@@ -84,3 +84,28 @@ def test_help_and_version(capsys):
     assert main([]) == 0
     with pytest.raises(SystemExit):
         main(["--version"])
+
+
+def test_tracker_export_markdown(capsys):
+    tracker.add("North | South", "`Data` <Engineer>", status="interview",
+                notes="local-only note", url="https://example.invalid/private",
+                match_score=0, today=date(2026, 11, 1))
+    tracker.update(1, today=date(2026, 11, 2))
+    tracker.add("Example", "Saved role", status="saved", today=date(2026, 11, 3))
+    before = tracker.db_path().read_bytes()
+
+    assert main(["track", "export", "--format", "markdown"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines == [
+        "| Company | Role | Status | Applied | Last update | Match score |",
+        "| --- | --- | --- | --- | --- | --- |",
+        r"| North \| South | \`Data\` &lt;Engineer&gt; | interview | 2026-11-01 | 2026-11-02 | 0 |",
+        "| Example | Saved role | saved |  | 2026-11-03 |  |",
+    ]
+    assert tracker.db_path().read_bytes() == before
+
+    assert main(["track", "export", "--status", "saved"]) == 0
+    assert capsys.readouterr().out.splitlines() == [*lines[:2], lines[3]]
+
+    assert main(["track", "export", "--status", "offer"]) == 0
+    assert capsys.readouterr().out.splitlines() == lines[:2]
