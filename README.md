@@ -79,6 +79,7 @@ hireready track add "Acme" "Senior Backend Engineer" --score 72 --url https://..
 hireready track update 1 --status interview --note "Tech screen Tue 2pm"
 hireready track due        # who you should follow up with (no reply for 7+ days)
 hireready track stats      # your response rate and interview rate
+hireready track export --format markdown --status interview  # copy a table into your notes
 ```
 
 Stored as a plain CSV in `~/.hireready/applications.csv`, so it opens in Excel or Google Sheets.

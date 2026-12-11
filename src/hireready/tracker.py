@@ -8,6 +8,7 @@ Sheets, so your data is never locked in.
 from __future__ import annotations
 
 import csv
+import html
 import os
 from collections import Counter
 from dataclasses import asdict, dataclass, fields
@@ -130,3 +131,24 @@ def stats() -> Dict[str, object]:
         "response_rate": round(100 * responded / applied) if applied else 0,
         "interview_rate": round(100 * (by["interview"] + by["offer"]) / applied) if applied else 0,
     }
+
+
+def markdown_export(status: Optional[str] = None) -> str:
+    """Render public-facing columns only; leave local notes and URLs out."""
+    def cell(value: str) -> str:
+        # Escape Markdown characters and HTML without changing the CSV.
+        value = html.escape(" ".join(value.splitlines()), quote=False)
+        return value.translate(str.maketrans({
+            char: f"\\{char}" for char in "\\|`*_[]~"
+        }))
+
+    lines = [
+        "| Company | Role | Status | Applied | Last update | Match score |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for app in load():
+        if status is None or app.status == status:
+            values = (app.company, app.role, app.status, app.applied_on,
+                      app.updated_on, app.match_score)
+            lines.append("| " + " | ".join(cell(value) for value in values) + " |")
+    return "\n".join(lines)
