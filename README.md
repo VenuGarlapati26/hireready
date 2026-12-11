@@ -86,7 +86,7 @@ Stored as a plain CSV in `~/.hireready/applications.csv`, so it opens in Excel o
 
 ## Use it with Claude Code (AI skills)
 
-hireready includes **7 Claude Code skills** that do the writing work, using the CLI for the scoring:
+hireready includes **8 Claude Code skills** that do the writing work, using the CLI for the scoring:
 
 | Skill | What it does |
 |---|---|
@@ -97,6 +97,7 @@ hireready includes **7 Claude Code skills** that do the writing work, using the 
 | `cover-letter` | 250–350 words, specific, no clichés, every claim traceable to your resume |
 | `interview-prep` | Likely questions, STAR stories from your real experience, honest answers for gaps, mock interview |
 | `application-tracker` | Logs applications and drafts follow-up emails |
+| `linkedin-review` | Stronger headline, a rewritten About section, and the keywords your target role expects |
 
 Install in Claude Code:
 
