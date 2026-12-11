@@ -123,6 +123,7 @@ No black box. The match score is weighted keyword coverage:
 | 10% | Years of experience (from your date ranges), degree, job-title words, other repeated keywords |
 
 - **Required vs preferred** comes from the posting's headings ("Requirements", "Nice to have", "Bonus"…) and phrases like "is a plus".
+  Spanish headings such as "Requisitos", "Deseable", and "Beneficios" are also recognized.
 - **Skills** are matched against a lexicon of ~190 skills with aliases (`k8s` → Kubernetes, `React.js` → React, `Postgres` → PostgreSQL). Ambiguous words are handled carefully, so "go-to-market" is not the Go language, and "R&D" is not R.
 - The **ATS score** starts at 100 and loses points per failed check (high 12, medium 6, low 3).
 
