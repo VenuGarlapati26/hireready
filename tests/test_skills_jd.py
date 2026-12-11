@@ -61,6 +61,37 @@ def test_jd_sections():
     assert jd.degree
 
 
+def test_jd_spanish_sections():
+    jd = parse_job_description(
+        "Ingeniera de datos\n\n## Requisitos mínimos\n"
+        "- Python y SQL\n- 3 a 5 años de experiencia\n\n"
+        "Deseable:\n- Kafka\n\nBENEFICIOS\n- Cursos de Terraform\n"
+    )
+
+    assert set(jd.required) == {"Python", "SQL"}
+    assert set(jd.preferred) == {"Kafka"}
+    assert jd.min_years == 3
+
+
+@pytest.mark.parametrize("phrase,expected", [
+    ("1 año de experiencia", 1),
+    ("2+ años de experiencia", 2),
+    ("4–6 AÑOS de experiencia", 4),
+])
+def test_jd_spanish_experience(phrase, expected):
+    jd = parse_job_description(f"Requisitos:\n- {phrase}")
+    assert jd.min_years == expected
+
+
+def test_jd_spanish_labels_do_not_consume_list_items():
+    jd = parse_job_description(
+        "Requisitos:\n- Python\n- Requisitos de despliegue con Docker\n"
+        "Deseables:\n- Kafka\n"
+    )
+    assert set(jd.required) == {"Python", "Docker"}
+    assert set(jd.preferred) == {"Kafka"}
+
+
 def test_inline_preferred_and_required_wins():
     jd = parse_job_description("Requirements:\n- Python\n- Go is a plus\n- Python and Go daily\n")
     assert "Python" in jd.required and "Go" in jd.required and "Go" not in jd.preferred

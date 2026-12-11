@@ -13,21 +13,25 @@ from .skills import find_skills
 REQUIRED_HEADINGS = re.compile(
     r"^\W*(requirements?|required|qualifications?|minimum qualifications|basic qualifications|must[- ]haves?|"
     r"what you(?:'|’)?ll need|what we(?:'|’)?re looking for|who you are|you have|skills|"
-    r"required skills|technical skills|responsibilities|what you(?:'|’)?ll do|key responsibilities|the role)\b",
+    r"required skills|technical skills|responsibilities|what you(?:'|’)?ll do|key responsibilities|the role|"
+    r"requisitos(?: mínimos)?(?=[\s:*#]*$))\b",
     re.IGNORECASE,
 )
 PREFERRED_HEADINGS = re.compile(
     r"^\W*(preferred|preferred qualifications|nice[- ]to[- ]haves?|bonus(?: points)?|pluses|"
-    r"good to have|desired|additional qualifications|it(?:'|’)?s a plus)\b",
+    r"good to have|desired|additional qualifications|it(?:'|’)?s a plus|deseables?(?=[\s:*#]*$))\b",
     re.IGNORECASE,
 )
 OTHER_HEADINGS = re.compile(
     r"^\W*(benefits|perks|about us|about the company|who we are|compensation|salary|equal opportunity|"
-    r"our values|why join|location)\b",
+    r"our values|why join|location|beneficios(?=[\s:*#]*$))\b",
     re.IGNORECASE,
 )
 INLINE_PREFERRED = re.compile(r"\b(preferred|a plus|nice to have|bonus|is a plus|desirable|ideally)\b", re.IGNORECASE)
-YEARS = re.compile(r"(\d{1,2})\s*\+?\s*(?:-|to|–)?\s*(?:\d{1,2}\s*)?\+?\s*(?:years|yrs)\b", re.IGNORECASE)
+YEARS = re.compile(
+    r"(\d{1,2})\s*\+?\s*(?:-|to|–|\ba\b)?\s*(?:\d{1,2}\s*)?\+?\s*(?:years|yrs|años?)\b",
+    re.IGNORECASE,
+)
 DEGREE = re.compile(r"\b(bachelor'?s?|master'?s?|ph\.?d|b\.?s\.?|m\.?s\.?|b\.?tech|m\.?tech|mba|degree)\b",
                     re.IGNORECASE)
 
