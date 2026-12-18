@@ -187,7 +187,27 @@
     "KYC/AML": {"category": "domain", "aliases": ["kyc", "aml", "anti-money laundering", "know your customer"]},
     "Fraud detection": {"category": "domain", "aliases": ["fraud prevention", "fraud analytics"]},
     "Healthcare": {"category": "domain", "aliases": ["hipaa", "ehr", "emr"]},
-    "Fintech": {"category": "domain", "aliases": ["banking", "payments"]}
+    "Fintech": {"category": "domain", "aliases": ["banking", "payments"]},
+    "Elixir": {"category": "language", "aliases": []},
+    "Haskell": {"category": "language", "aliases": []},
+    "Clojure": {"category": "language", "aliases": ["clojurescript"]},
+    "Remix": {"category": "framework", "aliases": ["remix.run"]},
+    "Astro": {"category": "framework", "aliases": ["astro.build"]},
+    "Koa": {"category": "framework", "aliases": ["koajs"]},
+    "Hapi": {"category": "framework", "aliases": ["hapijs"]},
+    "Supabase": {"category": "database", "aliases": ["supabase db"]},
+    "Prisma": {"category": "database", "aliases": ["prisma orm"]},
+    "Pulumi": {"category": "devops", "aliases": []},
+    "OpenTelemetry": {"category": "devops", "aliases": ["otel"]},
+    "Istio": {"category": "devops", "aliases": []},
+    "Snowpark": {"category": "data", "aliases": []},
+    "Fivetran": {"category": "data", "aliases": []},
+    "Looker Studio": {"category": "data", "aliases": ["google data studio"]},
+    "Mixpanel": {"category": "tool", "aliases": []},
+    "Amplitude": {"category": "tool", "aliases": []},
+    "Zendesk": {"category": "tool", "aliases": []},
+    "NetSuite": {"category": "tool", "aliases": ["oracle netsuite"]},
+    "QuickBooks": {"category": "tool", "aliases": ["quickbooks online"]}
   },
-  "case_sensitive": ["AML", "AWS", "BDD", "BOM", "C", "CAD", "CSS", "DSA", "Dart", "EC2", "ECO", "ECR", "ECS", "EHR", "EKS", "ELK", "ELT", "EMR", "ETL", "Excel", "Express", "Flask", "GA4", "GCP", "Go", "Groovy", "HTML", "Helm", "ITIL", "IaC", "JS", "KYC", "Kotlin", "LLM", "LLMs", "Lambda", "Looker", "ML", "NLP", "NX", "Node", "OOP", "Oracle", "PHP", "PLM", "PMP", "Perl", "R", "RAG", "REST", "RHEL", "Ruby", "Rust", "S3", "SAP", "SDLC", "SEM", "SEO", "SQL", "Sales", "Scala", "Spark", "Spring", "Swift", "TDD", "TS"]
+  "case_sensitive": ["AML", "AWS", "Amplitude", "BDD", "BOM", "C", "CAD", "CSS", "DSA", "Dart", "EC2", "ECO", "ECR", "ECS", "EHR", "EKS", "ELK", "ELT", "EMR", "ETL", "Excel", "Express", "Flask", "GA4", "GCP", "Go", "Groovy", "HTML", "Helm", "ITIL", "IaC", "JS", "KYC", "Kotlin", "LLM", "LLMs", "Lambda", "Looker", "ML", "NLP", "NX", "Node", "OOP", "Oracle", "PHP", "PLM", "PMP", "Perl", "R", "RAG", "REST", "RHEL", "Remix", "Ruby", "Rust", "S3", "SAP", "SDLC", "SEM", "SEO", "SQL", "Sales", "Scala", "Spark", "Spring", "Swift", "TDD", "TS"]
 }
