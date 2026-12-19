@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+* 20 new skills in the lexicon (now 200+), including Elixir, Haskell, Supabase, Prisma, OpenTelemetry, Fivetran, NetSuite and QuickBooks. Thanks @5UM-4N (#13, fixes #1).
+* `hireready track export --format markdown` exports your applications as a Markdown table. Thanks @dongheun89 (#14).
+* New Claude Code skill `linkedin-review`, bringing the pack to 8 skills. Thanks @dongheun89 (#15).
+* Job descriptions written in Spanish: section headings and years of experience are recognized. Thanks @dongheun89 (#17).
+
 ## 0.1.1 — 2026-12-10
 
 * New low-severity ATS check `plain-text-symbols`: flags graphical skill ratings (runs of ●●●○○ or ★★★☆☆) and lines that are only contact icons, which applicant tracking systems can't read. Thanks to @jwalith4418-Mj (#7, fixes #3).

@@ -124,7 +124,7 @@ No black box. The match score is weighted keyword coverage:
 
 - **Required vs preferred** comes from the posting's headings ("Requirements", "Nice to have", "Bonus"…) and phrases like "is a plus".
   Spanish headings such as "Requisitos", "Deseable", and "Beneficios" are also recognized.
-- **Skills** are matched against a lexicon of ~190 skills with aliases (`k8s` → Kubernetes, `React.js` → React, `Postgres` → PostgreSQL). Ambiguous words are handled carefully, so "go-to-market" is not the Go language, and "R&D" is not R.
+- **Skills** are matched against a lexicon of 200+ skills with aliases (`k8s` → Kubernetes, `React.js` → React, `Postgres` → PostgreSQL). Ambiguous words are handled carefully, so "go-to-market" is not the Go language, and "R&D" is not R.
 - The **ATS score** starts at 100 and loses points per failed check (high 12, medium 6, low 3).
 
 **Limits, honestly:** no ATS vendor publishes its parser, and recruiters decide, not keywords alone. Treat the scores as a checklist that catches the common, fixable reasons resumes get filtered out, not as a promise.
@@ -150,7 +150,13 @@ Everything runs on your machine. hireready makes no network requests, collects n
 
 The easiest high-impact contribution is **adding skills to [`src/hireready/data/skills.json`](src/hireready/data/skills.json)**: one line per skill, no coding needed. New ATS checks, non-English support and more skills for the Claude Code pack are very welcome too. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [`good first issue`](https://github.com/VenuGarlapati26/hireready/labels/good%20first%20issue) label.
 
-Thanks to everyone who has contributed: [@jwalith4418-Mj](https://github.com/jwalith4418-Mj).
+Thanks to everyone who has contributed:
+
+| Contributor | Contribution |
+|---|---|
+| [@jwalith4418-Mj](https://github.com/jwalith4418-Mj) | `plain-text-symbols` ATS check for graphical ratings and icon-only lines ([#7](https://github.com/VenuGarlapati26/hireready/pull/7)) |
+| [@dongheun89](https://github.com/dongheun89) | `track export --format markdown` ([#14](https://github.com/VenuGarlapati26/hireready/pull/14)), the `linkedin-review` skill ([#15](https://github.com/VenuGarlapati26/hireready/pull/15)), Spanish job-description headings ([#17](https://github.com/VenuGarlapati26/hireready/pull/17)) |
+| [@5UM-4N](https://github.com/5UM-4N) | 20 new skills in the lexicon ([#13](https://github.com/VenuGarlapati26/hireready/pull/13)) |
 
 If hireready helped you land an interview, a ⭐ helps other job seekers find it.
 
